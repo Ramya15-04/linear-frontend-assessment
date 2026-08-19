@@ -1,0 +1,99 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply border-line;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-void text-bone font-body;
+    font-feature-settings: "ss01" on, "cv01" on;
+  }
+
+  h1, h2, h3, h4 {
+    @apply font-display;
+  }
+
+  ::selection {
+    background: #f2a63c;
+    color: #0b1526;
+  }
+
+  :focus-visible {
+    outline: 2px solid #f2a63c;
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+}
+
+@layer utilities {
+  .container-page {
+    @apply mx-auto w-full max-w-[1200px] px-5 sm:px-8 lg:px-10;
+  }
+
+  /* Drafting-table grid — fine cyan ruling, not a generic dot grid. */
+  .blueprint-grid {
+    background-image:
+      linear-gradient(to right, rgba(79, 214, 255, 0.07) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(79, 214, 255, 0.07) 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+
+  .blueprint-grid-major {
+    background-image:
+      linear-gradient(to right, rgba(79, 214, 255, 0.14) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(79, 214, 255, 0.14) 1px, transparent 1px);
+    background-size: 128px 128px;
+  }
+
+  /* Corner-tick frame, like a technical-drawing viewport. */
+  .corner-brackets {
+    position: relative;
+  }
+  .corner-brackets::before,
+  .corner-brackets::after,
+  .corner-brackets > .cb-tl,
+  .corner-brackets > .cb-br {
+    content: "";
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    border-color: #4fd6ff;
+    opacity: 0.55;
+  }
+  .corner-brackets::before {
+    top: -1px;
+    left: -1px;
+    border-top: 1.5px solid;
+    border-left: 1.5px solid;
+  }
+  .corner-brackets::after {
+    bottom: -1px;
+    right: -1px;
+    border-bottom: 1.5px solid;
+    border-right: 1.5px solid;
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .tick-label {
+    @apply font-mono text-[11px] uppercase tracking-[0.18em] text-mute2;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
